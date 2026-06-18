@@ -261,7 +261,89 @@
     margin-top: 2.5rem;
   }
 
-  /* QUIZ SECTION */
+  /* GALLERY SECTION */
+  .gallery-section {
+    padding: 5rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+
+  .gallery-section.visible { opacity: 1; transform: translateY(0); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 2.5rem;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1px solid rgba(201,149,106,0.15);
+    background: #1a0a0f;
+    aspect-ratio: 1 / 1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .gallery-item:first-child { grid-column: span 2; aspect-ratio: 2 / 1; }
+  .gallery-item:nth-child(5) { grid-column: span 2; aspect-ratio: 2 / 1; }
+
+  .gallery-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 32px rgba(212,96,122,0.25);
+    border-color: rgba(201,149,106,0.4);
+  }
+
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+  .gallery-item:hover img { transform: scale(1.06); }
+
+  .gallery-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+    background: linear-gradient(135deg, #1a0a0f 0%, #2a1020 100%);
+    color: #5a3a40; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  .gallery-placeholder .ph-icon { font-size: 1.8rem; opacity: 0.4; }
+  .gallery-placeholder .ph-num { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: rgba(201,149,106,0.25); }
+
+  .gallery-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(13,5,8,0.85));
+    color: var(--cream); padding: 1.5rem 1rem 0.75rem;
+    font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.82rem;
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  .gallery-item:hover .gallery-caption { opacity: 1; }
+
+  /* LIGHTBOX */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(13,5,8,0.95);
+    align-items: center; justify-content: center; flex-direction: column;
+    gap: 1rem; padding: 2rem; cursor: zoom-out; backdrop-filter: blur(6px);
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 75vh; object-fit: contain; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+  .lightbox-caption { font-family: 'Playfair Display', serif; font-style: italic; color: var(--rose-light); font-size: 0.95rem; text-align: center; }
+  .lightbox-close { position: absolute; top: 1.2rem; right: 1.5rem; background: none; border: none; color: #7a5a60; font-size: 1.8rem; cursor: pointer; line-height: 1; transition: color 0.2s; }
+  .lightbox-close:hover { color: var(--cream); }
+  .lightbox-nav { display: flex; gap: 1rem; margin-top: 0.5rem; }
+  .lightbox-nav button { background: rgba(201,149,106,0.1); border: 1px solid rgba(201,149,106,0.25); color: var(--rose-gold); padding: 0.45rem 1.2rem; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-family: 'Lato', sans-serif; transition: all 0.2s; }
+  .lightbox-nav button:hover { background: rgba(201,149,106,0.2); }
+
+  @media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .gallery-item:first-child, .gallery-item:nth-child(5) { grid-column: span 2; }
+  }
+
+  /* QUIZ SECTION (kept as placeholder) */
   .quiz-wrap {
     background: rgba(201, 149, 106, 0.06);
     border: 1px solid rgba(201, 149, 106, 0.15);
@@ -455,36 +537,51 @@
   <!-- LOVE LETTER -->
   <div class="section" id="s-letter">
     <p class="section-eyebrow">Dari Hati yang Paling Dalam</p>
-    <h2 class="letter-heading">Untuk Dinda,<br>Perempuan yang Memenuhi Hidupku</h2>
+    <h2 class="letter-heading">Untuk Dinda,<br>Perempuan yang Membuatku Kembali Merasakan Cinta</h2>
     <div class="letter-body">
-      <p>Di hari yang paling istimewa ini, izinkan aku bercerita sedikit tentang apa artinya kamu bagiku.</p>
-      <p>Kamu adalah orang yang membuatku percaya bahwa kebahagiaan itu sederhana — senyummu di pagi hari, tawa kecilmu saat cerita hal sepele, dan cara matamu berbinar ketika kamu bicara tentang hal yang kamu cintai. Semua itu membuatku bersyukur setiap harinya.</p>
-      <p>Aku kagum dengan semangatmu. Bagaimana kamu mendaki gunung bukan hanya untuk sampai di puncak, tapi untuk menikmati setiap langkahnya — dan aku rasa begitu juga caramu menjalani hidup. Penuh keberanian, penuh rasa ingin tahu.</p>
-      <p>Di hari ini, aku tidak punya kata-kata yang cukup indah untuk mengungkapkan betapa beruntungnya aku bisa bersamamu. Yang aku tahu, aku ingin terus ada di sisimu — di setiap petualangan, di setiap momen biasa yang menjadi luar biasa karena kamu ada.</p>
-      <p>Selamat ulang tahun, Dinda. Semoga hari ini dan semua hari setelahnya penuh dengan cinta, kebahagiaan, dan pendakian-pendakian indah yang masih menunggu kita. 🏔️🌹</p>
+      <p>Bibih, selamat ulang tahun yang ke-27. Di hari yang istimewa ini, izinkan aku bercerita — bukan sekadar ucapan, tapi sebuah pengakuan yang sudah lama ingin aku tuliskan dengan jujur dan sepenuh hati.</p>
+      <p>Tujuh tahun lalu aku hidup dalam dunia yang gelap tanpa aku sadari gelapnya. Bukan gelap karena tidak ada cahaya, tapi gelap karena aku berjalan tanpa rasa. Setiap keputusan aku ambil dengan kepala, setiap langkah aku hitung dengan logika, setiap hari aku jalani seperti mesin yang berputar tanpa tahu untuk apa ia berputar. Aku hadir secara fisik di dunia ini, tapi tidak benar-benar hidup di dalamnya.</p>
+      <p>Lalu kamu datang.</p>
+      <p>Dan perlahan — tanpa aku minta, tanpa aku rencanakan — sesuatu dalam diriku mulai mencair. Aku mulai merasakan hal-hal yang selama tujuh tahun tidak pernah aku izinkan untuk aku rasakan. Aku mulai peduli, bukan karena harus, tapi karena ingin. Aku mulai berpikir lebih dalam sebelum bertindak, bukan hanya memikirkan apa yang benar secara logis, tapi juga memikirkan bagaimana perasaan orang lain yang terdampak oleh tindakanku. Kamu mengajariku untuk melihat lebih jauh — bukan hanya satu langkah ke depan, tapi jauh, sangat jauh, ke cakrawala yang tidak pernah aku tatap sebelumnya.</p>
+      <p>Bersamamu, aku menjadi versi diriku yang lebih utuh. Aku belajar berempati bukan sebagai konsep, tapi sebagai cara hidup. Aku belajar bahwa berpikir tanpa merasakan itu rapuh, dan merasakan tanpa berpikir itu buta — dan kamu, Dinda, adalah tempat di mana keduanya bertemu dalam hidupku. Kamu bukan hanya kekasihku. Kamu adalah partner berpikirku, partner merasakanku, partner hidupku.</p>
+      <p>Bersamamu, hidupku terasa jauh lebih hidup. Jauh lebih bermakna. Ada kehangatan yang sekarang selalu menemani hari-hariku — dan aku tahu dari mana asalnya. Dari kamu.</p>
+      <p>Namun di tengah semua keindahan itu, aku ingin meminta maaf. Maaf untuk setiap kali aku tanpa sengaja menyakiti perasaanmu. Mungkin aku masih membawa sisa-sisa tujuh tahun itu — kadang terlalu terburu-buru, kadang kurang peka, kadang kata-kataku tidak sampai seperti yang aku maksud di dalam hati. Kita memang belum sempurna dalam berkomunikasi, dan aku tahu itu. Tapi yang aku yakini sepenuhnya adalah ini: kita berdua tidak menyerah. Kita berkomitmen untuk saling belajar, saling memperbaiki, saling tumbuh — bersama.</p>
+      <p>Dan itu, bagiku, adalah salah satu hal paling indah yang pernah aku miliki dalam hidup ini.</p>
+      <p>Selamat ulang tahun, Sayangku. Terima kasih sudah hadir dan memilih untuk tetap ada. Terima kasih sudah menjadi cahaya yang menerangi tujuh tahun kegelapan yang bahkan tidak aku sadari selama ini. Semoga di usia yang ke-27 ini, kebahagiaan selalu memelukmu erat — seperti aku ingin selalu memelukmu erat, setiap hari, seumur hidup.</p>
+      <p>Dengan seluruh rasa yang kini kembali hidup dalam diriku — untukmu, selalu.</p>
     </div>
     <p class="letter-sig">— Widdan, yang selalu di sisimu 💛</p>
   </div>
 
   <div class="rose-divider">— 🌹 —</div>
 
-  <!-- QUIZ -->
-  <div class="section" id="s-quiz">
-    <p class="section-eyebrow">Sebelum Kamu Buka Hadiahnya…</p>
-    <h2 class="letter-heading" style="margin-bottom:2rem;">Kuis Kecil Spesial<br>Untukmu 🎁</h2>
+  <!-- GALLERY -->
+  <div class="gallery-section section" id="s-gallery">
+    <p class="section-eyebrow">Momen Kita Bersama</p>
+    <h2 class="letter-heading">Kenangan Indah<br>yang Selalu Kuingat 📷</h2>
 
-    <div class="quiz-wrap" id="quiz-wrap">
-      <p class="quiz-progress" id="quiz-progress">Pertanyaan 1 / 5</p>
-      <p class="quiz-question" id="quiz-q"></p>
-      <div class="quiz-options" id="quiz-opts"></div>
-      <p class="quiz-feedback" id="quiz-fb"></p>
-      <button class="quiz-next-btn" id="quiz-next">Lanjut →</button>
-
-      <div class="quiz-result" id="quiz-result">
-        <div class="quiz-result-emoji" id="result-emoji">🎉</div>
-        <h3 class="quiz-result-title" id="result-title"></h3>
-        <p class="quiz-result-text" id="result-text"></p>
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- Item 1 – spans 2 cols -->
+      <div class="gallery-item" data-index="0">
+        <div class="gallery-placeholder"><span class="ph-icon">🌸</span><span class="ph-num">Foto 1</span><span><img src="foto/foto1.jpeg" alt=""></span></div>
+        <div class="gallery-caption">Bunga pertamaku untuk wanita 🌸 </div>
       </div>
+      <!-- Item 2 -->
+      <div class="gallery-item" data-index="1">
+        <div class="gallery-placeholder"><span class="ph-icon">🌸</span><span class="ph-num">Foto 2</span><span><img src="foto/foto2.jpeg" alt=""></span></div>
+        <div class="gallery-caption">Dia rumah dan segalanya 🏠</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lb-close">✕</button>
+    <img src="" alt="" id="lb-img">
+    <p class="lightbox-caption" id="lb-caption"></p>
+    <div class="lightbox-nav">
+      <button id="lb-prev">← Sebelumnya</button>
+      <button id="lb-next">Selanjutnya →</button>
     </div>
   </div>
 
@@ -506,116 +603,54 @@
 // ── CONFIG ──
 const BIRTHDAY = new Date('2026-06-29T00:00:00');
 
-// ── QUIZ DATA ──
-const quizData = [
-  {
-    q: "Sebelum membuka hadiahnya, tebak dulu… Hadiah pertama yang aku siapkan buat kamu berhubungan dengan?",
-    opts: ["Petualangan outdoor 🏔️", "Fashion & kecantikan 💄", "Makanan & kuliner 🍜", "Buku & journaling 📖"],
-    ans: 0,
-    fb: "Benar! Aku tahu kamu suka mendaki, jadi aku menyiapkan sesuatu yang menemanimu di atas sana 🏔️"
-  },
-  {
-    q: "Ada satu kata yang paling sering kamu ucapkan ke aku. Apa itu?",
-    opts: ["\"Eh serius?\"", "\"Yaelah kamu~\"", "\"Ih apaan sih!\"", "\"Aku sayang kamu\""],
-    ans: 1,
-    fb: "Hehehe, tau aja kan aku? 😄 Tapi tetap lucu setiap kali kamu bilang itu!"
-  },
-  {
-    q: "Kalau kita bisa pergi ke mana saja untuk merayakan ultahmu, kamu paling mau ke mana?",
-    opts: ["Bromo saat fajar 🌋", "Pantai yang sepi 🏖️", "Kota Tua dengan lampu malam 🏛️", "Kafe cozy yang nyaman ☕"],
-    ans: 0,
-    fb: "Aku juga pengen banget nganter kamu ke sana! Mungkin itu bisa jadi hadiah berikutnya? 😉"
-  },
-  {
-    q: "Kalau aku adalah sebuah gunung, aku adalah gunung…",
-    opts: ["Semeru – tinggi dan menantang", "Rinjani – eksotis dan indah", "Papandayan – hangat dan bersahabat", "Ijen – misterius dan memukau"],
-    ans: 2,
-    fb: "Semoga aku memang hangat dan selalu ramah untukmu ya, Dinda 🌸"
-  },
-  {
-    q: "Hadiah terakhir yang aku siapkan adalah sesuatu yang… kamu bisa rasakan setiap hari. Tebak!",
-    opts: ["Parfum spesial 🌸", "Foto bersama dalam bingkai cantik 🖼️", "Jam tangan elegan ⌚", "Sepatu untuk mendaki 👟"],
-    ans: 1,
-    fb: "Supaya kamu bisa selalu lihat momen kita bersama, di manapun kamu berada 💛"
-  }
+// ── GALLERY & LIGHTBOX ──
+const galleryItems = document.querySelectorAll('.gallery-item');
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lb-img');
+const lbCaption = document.getElementById('lb-caption');
+let lbCurrent = 0;
+
+const captions = [
+  "Momen pertama yang selalu kurindukan, Pertama kalinya aku memberikan bunga kepada seorang wanita yang aku sangat sangat cinta 🌸",
+  "Dia bukan orang pertama yang aku cinta, tapi bungaku jatuh ditangan dan hatinya. Karena dia bagiku rumah dan segalanya 🏠"
 ];
 
-let currentQ = 0;
-let score = 0;
-let answered = false;
-
-function renderQuiz() {
-  const data = quizData[currentQ];
-  document.getElementById('quiz-progress').textContent = `Pertanyaan ${currentQ + 1} / ${quizData.length}`;
-  document.getElementById('quiz-q').textContent = data.q;
-  document.getElementById('quiz-fb').textContent = '';
-  document.getElementById('quiz-next').style.display = 'none';
-  answered = false;
-
-  const opts = document.getElementById('quiz-opts');
-  opts.innerHTML = '';
-  data.opts.forEach((opt, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'quiz-opt';
-    btn.textContent = opt;
-    btn.onclick = () => selectOpt(i);
-    opts.appendChild(btn);
-  });
+function openLightbox(index) {
+  lbCurrent = index;
+  const item = galleryItems[index];
+  const img = item.querySelector('img');
+  if (!img) return; // placeholder, no lightbox for placeholder
+  lbImg.src = img.src;
+  lbImg.alt = img.alt;
+  lbCaption.textContent = captions[index] || '';
+  lightbox.classList.add('open');
 }
 
-function selectOpt(i) {
-  if (answered) return;
-  answered = true;
-  const data = quizData[currentQ];
-  const btns = document.querySelectorAll('.quiz-opt');
-  btns.forEach((b, idx) => {
-    if (idx === data.ans) b.classList.add('correct');
-    else if (idx === i && i !== data.ans) b.classList.add('wrong');
-    b.style.pointerEvents = 'none';
-  });
-  if (i === data.ans) score++;
-  document.getElementById('quiz-fb').textContent = data.fb;
-  document.getElementById('quiz-next').style.display = 'inline-block';
-}
+galleryItems.forEach((item, i) => {
+  item.addEventListener('click', () => openLightbox(i));
+});
 
-document.getElementById('quiz-next').onclick = () => {
-  currentQ++;
-  if (currentQ < quizData.length) {
-    renderQuiz();
-  } else {
-    showResult();
-  }
+document.getElementById('lb-close').onclick = (e) => { e.stopPropagation(); lightbox.classList.remove('open'); };
+lightbox.onclick = () => lightbox.classList.remove('open');
+
+document.getElementById('lb-prev').onclick = (e) => {
+  e.stopPropagation();
+  lbCurrent = (lbCurrent - 1 + galleryItems.length) % galleryItems.length;
+  openLightbox(lbCurrent);
 };
 
-function showResult() {
-  document.getElementById('quiz-progress').style.display = 'none';
-  document.getElementById('quiz-q').style.display = 'none';
-  document.getElementById('quiz-opts').style.display = 'none';
-  document.getElementById('quiz-fb').style.display = 'none';
-  document.getElementById('quiz-next').style.display = 'none';
+document.getElementById('lb-next').onclick = (e) => {
+  e.stopPropagation();
+  lbCurrent = (lbCurrent + 1) % galleryItems.length;
+  openLightbox(lbCurrent);
+};
 
-  const res = document.getElementById('quiz-result');
-  res.style.display = 'block';
-
-  let emoji, title, text;
-  if (score >= 4) {
-    emoji = '🎉🌹';
-    title = 'Kamu Luar Biasa!';
-    text = `${score} dari ${quizData.length} benar! Kamu memang tahu banyak tentang kita 💛 Sekarang waktunya buka hadiah yang sudah aku siapkan untukmu!`;
-  } else if (score >= 2) {
-    emoji = '💛';
-    title = 'Lumayan, Sayang!';
-    text = `${score} dari ${quizData.length} benar! Masih banyak hal menarik yang bisa kita temukan bersama 😊 Hadiahnya tetap menantimu!`;
-  } else {
-    emoji = '🌸';
-    title = 'Hmm, Kamu Perlu Lebih Kenal Aku!';
-    text = `Hanya ${score} yang benar, tapi itu tidak masalah — karena kamu tetap dapat hadiahnya! 😄 Mari habiskan lebih banyak waktu bersama ya~`;
-  }
-
-  document.getElementById('result-emoji').textContent = emoji;
-  document.getElementById('result-title').textContent = title;
-  document.getElementById('result-text').textContent = text;
-}
+document.addEventListener('keydown', (e) => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'ArrowLeft') document.getElementById('lb-prev').click();
+  if (e.key === 'ArrowRight') document.getElementById('lb-next').click();
+  if (e.key === 'Escape') lightbox.classList.remove('open');
+});
 
 // ── COUNTDOWN ──
 function pad(n) { return String(n).padStart(2, '0'); }
@@ -650,7 +685,6 @@ function showBirthday() {
   document.getElementById('petals-canvas').style.opacity = '1';
   startPetals();
   initScrollAnim();
-  renderQuiz();
 
   // Try autoplay music
   const music = document.getElementById('bg-music');
@@ -773,10 +807,10 @@ function startPetals() {
 
 // ── SCROLL ANIMATIONS ──
 function initScrollAnim() {
-  const targets = document.querySelectorAll('.section, .footer');
+  const targets = document.querySelectorAll('.section, .gallery-section, .footer');
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.1 });
   targets.forEach(t => obs.observe(t));
 }
 
